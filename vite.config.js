@@ -4,5 +4,5 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/Kalpataru-Website/',
+  base: '/', // Configured for Vercel root-domain deployment
 })
