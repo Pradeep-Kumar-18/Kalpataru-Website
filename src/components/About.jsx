@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Target, Eye, Sparkles, Users, Award } from 'lucide-react';
+import { Target, Eye, Sparkles } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import GlassCard from '../components/GlassCard';
 import AnimatedCounter from '../components/AnimatedCounter';
@@ -96,39 +96,6 @@ export default function About() {
                 />
               </div>
 
-              {/* Floating stat card — top-left */}
-              <motion.div
-                variants={floatingVariants}
-                animate="animate"
-                className="absolute -top-4 -left-2 sm:top-0 sm:left-0 z-20"
-              >
-                <div className="glass-light rounded-xl px-4 py-3 shadow-lg border border-white/40 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg gradient-bg flex items-center justify-center">
-                    <Award className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <p className="font-outfit font-bold text-deep-navy text-lg leading-none">10+</p>
-                    <p className="text-xs text-gray-500">Years Exp.</p>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Floating stat card — bottom-right */}
-              <motion.div
-                variants={floatingVariantsSlow}
-                animate="animate"
-                className="absolute -bottom-4 -right-2 sm:bottom-2 sm:right-0 z-20"
-              >
-                <div className="glass-light rounded-xl px-4 py-3 shadow-lg border border-white/40 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-soft-purple to-lavender flex items-center justify-center">
-                    <Users className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <p className="font-outfit font-bold text-deep-navy text-lg leading-none">50+</p>
-                    <p className="text-xs text-gray-500">Mentors</p>
-                  </div>
-                </div>
-              </motion.div>
 
               {/* Small sparkle accent — top-right */}
               <motion.div
@@ -197,7 +164,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12"
+          className="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-12 max-w-2xl mx-auto"
         >
           {stats.map((stat) => (
             <AnimatedCounter

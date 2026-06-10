@@ -1,8 +1,7 @@
 export const stats = [
   { id: 1, value: 500, suffix: '+', label: 'Students Trained' },
-  { id: 2, value: 50, suffix: '+', label: 'Expert Courses' },
+  { id: 2, value: 50, suffix: '+', label: 'Internships Offered' },
   { id: 3, value: 120, suffix: '+', label: 'Projects Delivered' },
-  { id: 4, value: 95, suffix: '%', label: 'Placement Rate' },
 ];
 
 export const whyUsStats = [

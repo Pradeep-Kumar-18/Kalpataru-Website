@@ -6,7 +6,7 @@ const navItems = [
   { label: 'Home', to: 'hero' },
   { label: 'About', to: 'about' },
   { label: 'Services', to: 'services' },
-  { label: 'Courses', to: 'courses' },
+  { label: 'Internships', to: 'courses' },
   { label: 'Why Us', to: 'whyus' },
   { label: 'Contact', to: 'contact' },
 ];
