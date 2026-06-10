@@ -164,7 +164,7 @@ const Footer = () => {
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-royal-blue shrink-0" />
                 <span className="text-gray-400 text-sm">
-                  founder@kalpataru.com
+                  kalpataruedu25@gmail.com
                 </span>
               </div>
               <div className="flex items-start gap-3">

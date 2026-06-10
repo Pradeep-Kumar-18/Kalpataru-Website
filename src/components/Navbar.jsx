@@ -8,7 +8,6 @@ const navItems = [
   { label: 'Services', to: 'services' },
   { label: 'Courses', to: 'courses' },
   { label: 'Why Us', to: 'whyus' },
-  { label: 'Testimonials', to: 'testimonials' },
   { label: 'Contact', to: 'contact' },
 ];
 

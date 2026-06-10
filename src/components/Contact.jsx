@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Phone, Mail, MapPin } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import GlassCard from '../components/GlassCard';
+
+// REPLACE THIS WITH YOUR WEB3FORMS ACCESS KEY (Get one free at https://web3forms.com)
+const WEB3FORMS_ACCESS_KEY = "88ca5c29-3b0d-411e-8097-1a8e8a13f39d";
 
 const contactInfo = [
   {
@@ -16,8 +19,8 @@ const contactInfo = [
     id: 2,
     icon: Mail,
     label: 'Email',
-    value: 'founder@kalpataru.com',
-    href: 'mailto:founder@kalpataru.com',
+    value: 'kalpataruedu25@gmail.com',
+    href: 'mailto:kalpataruedu25@gmail.com',
   },
   {
     id: 3,
@@ -80,15 +83,54 @@ const Contact = () => {
     subject: '',
     message: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert('Thank you! Your message has been sent successfully.');
-    setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+
+    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_ACCESS_KEY_HERE') {
+      setSubmitStatus('missing_key');
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          subject: form.subject,
+          message: form.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setSubmitStatus('success');
+        setForm({ name: '', email: '', phone: '', subject: '', message: '' });
+      } else {
+        setSubmitStatus('error');
+      }
+    } catch (err) {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -204,11 +246,40 @@ const Contact = () => {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="w-full gradient-bg text-white py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+                  disabled={isSubmitting}
+                  className="w-full gradient-bg text-white py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Send Message
-                  <Send className="w-4 h-4" />
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
+                  {!isSubmitting && <Send className="w-4 h-4" />}
                 </button>
+
+                {submitStatus === 'success' && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-emerald-500 text-sm text-center font-medium"
+                  >
+                    Thank you! Your message has been sent successfully.
+                  </motion.p>
+                )}
+                {submitStatus === 'error' && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-rose-500 text-sm text-center font-medium"
+                  >
+                    Something went wrong. Please try again later.
+                  </motion.p>
+                )}
+                {submitStatus === 'missing_key' && (
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-amber-500 text-sm text-center font-medium"
+                  >
+                    Please configure your Web3Forms Access Key in src/components/Contact.jsx.
+                  </motion.p>
+                )}
               </form>
             </GlassCard>
           </motion.div>
